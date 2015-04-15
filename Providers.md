@@ -19,7 +19,7 @@
     #!/usr/bin/python
 
     def info():
-      return('This is some info about myself for man/help pages')
+      return('')
     def pre(marshal):
       return(marshal)
     def build(marshal):
