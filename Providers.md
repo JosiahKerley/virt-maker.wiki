@@ -2,16 +2,27 @@
 
 ## New Provider Design
 ### Hooks
-* Pre - Executed before buildchain is resolved
-* Build - Executes the build
-* Post  - Executed after build is complete
+* Info - Provides non-build info (must be safe)
+* Pre - Executed before buildchain is resolved (must be safe)
+* Build - Executes the build (must be reentrant)
+* Post  - Executed after build is complete (must be safe)
+
+### The marshal
+    marshal['link'] # Dict: Current buildchain link
+    marshal['image'] # Class instance: Provides the ability to mount/unmount chain images
+    marshal['status'] # Str/Bool/Int: Chain status (0/None/False will halt)
+    marshal['messages'] # List: Default inter-provider message queue
+    marshal['settings'] # Dict: Program settings
+    marshal['buildchain'] # Dict: Buildchain
 
 ### Example
     #!/usr/bin/python
+
+    def info():
+      return('This is some info about myself for man/help pages')
     def pre(marshal):
-      link = marshal['link'] # Dict: Current buildchain link
-      image = marshal['image'] # Class instance: Provides the ability to mount/unmount chain images
-      status = marshal['status'] # Str/Bool/Int: Chain status (0/None/False will halt)
-      messages = marshal['messages'] # List: Default inter-provider message queue
-      settings = marshal['settings'] # Dict: Program settings
-      buildchain = marshal['buildchain'] # Dict: Buildchain
+      return(marshal)
+    def build(marshal):
+      return(marshal)
+    def post(marshal):
+      return(marshal)
