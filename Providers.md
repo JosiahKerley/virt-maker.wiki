@@ -29,7 +29,7 @@
 ### Example - Copy file into image
     #!/usr/bin/python
     def info():
-      return('Provides')
+      return('Copies files into image')
     def pre(marshal):
       import re
       args = marshal['link']['arguments']
