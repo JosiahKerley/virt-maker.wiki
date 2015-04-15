@@ -13,7 +13,7 @@
     marshal['status'] # Str/Bool/Int: Chain status (0/None/False will halt)
     marshal['messages'] # List: Default inter-provider message queue
     marshal['settings'] # Dict: Program settings
-    marshal['buildchain'] # Dict: Buildchain
+    marshal['buildchain'] # List of Dicts: Buildchain
 
 ### Example
     #!/usr/bin/python
